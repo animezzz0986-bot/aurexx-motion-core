@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Reference study · signal to graph</title>
+<style>body{margin:0;background:#eae7df;display:grid;place-items:center;height:100vh}svg{height:94vh;font:600 26px system-ui;overflow:visible}text{fill:#15363b}</style>
+<svg viewBox="-45 -50 390 610"><defs><clipPath id="wipe"><rect id="mask" width="0" height="450"/></clipPath></defs>
+<g id="plane"><path id="ghost" fill="none" stroke="#859995" stroke-width="2"/><g clip-path="url(#wipe)"><path id="wire" fill="none" stroke="#077c78" stroke-width="9" stroke-linejoin="round"/></g><circle id="packet" r="9" fill="#e76539"/></g><text x="0" y="470" id="value"></text></svg>
+<script type="module">
+import {chart,morphPoints,action} from '../scripts/graphics.mjs';
+import {phase} from '../scripts/timeline.mjs';
+const el=id=>document.getElementById(id);
+const route=[[0,320],[55,320],[100,270],[156,270],[208,214],[260,214],[300,176]];
+const graph=chart([0,7,25,31,56,72,100],300,320,[0,100]);
+window.draw=f=>{
+ const t=phase(f,45,106), pts=morphPoints(route,graph,t);
+ const d='M'+pts.map(p=>p.join(',')).join(' L');
+ for(const id of ['wire','ghost'])el(id).setAttribute('d',d);
+ const progress=phase(f,0,48);
+ el('mask').setAttribute('width',324*progress);
+ const p=el('wire').getPointAtLength(el('wire').getTotalLength()*progress);
+ el('packet').setAttribute('cx',p.x);el('packet').setAttribute('cy',p.y);
+ el('plane').setAttribute('transform','translate(0 '+(-10*action(f,{start:35,release:46,contact:94,end:119}))+')');
+ el('value').textContent=t===0?'Signal transfer':Math.round(100*t)+'% mapped';
+};
+const zero=performance.now();function tick(now){draw(Math.floor((now-zero)*.03)%150);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script>

@@ -1,0 +1,11 @@
+{
+  "name": "aurexx-motion-core",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Deterministic frame-based motion graphics and procedural materials for Three.js.",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node tests/verify.mjs && node tests/check-visual-realism.mjs && node tests/timing.mjs"},
+  "devDependencies": {"three": "0.180.0"}
+}

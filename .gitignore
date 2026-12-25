@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.mp3
+*.wav
+*.mp4
+*.mov
+*.zip
+out/
+dist/
+.cache/
